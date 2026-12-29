@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="row"><view class="title">资产台账</view><button class="primary-btn add" bindtap="addAsset">新增</button></view>
+  <input placeholder="搜索资产名称、编号、型号" value="{{keyword}}" bindinput="onKeyword" confirm-type="search" bindconfirm="loadAssets" />
+  <picker range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+    <view class="picker">状态：{{statusOptions[statusIndex].label}}</view>
+  </picker>
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{error}}" class="card empty">{{error}}</view>
+  <view wx:elif="{{assets.length===0}}" class="card empty">暂无资产数据。完成云开发配置并新增资产后，这里会显示台账。</view>
+  <view wx:for="{{assets}}" wx:key="_id" class="card asset" bindtap="openDetail" data-id="{{item._id}}">
+    <view class="row"><view class="asset-name">{{item.name}}</view><text class="tag">{{item.statusText}}</text></view>
+    <view class="muted">{{item.assetCode}} · {{item.category || '未分类'}} · {{item.location || '未填位置'}}</view>
+    <view class="muted">部门：{{item.departmentName || item.departmentId || '未分配'}}　使用人：{{item.custodianName || '未分配'}}</view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="title">我的</view>
+  <view wx:if="{{loading}}" class="card empty">正在通过 login 云函数确认身份…</view>
+  <view wx:elif="{{error}}" class="card empty">{{error}}</view>
+  <view wx:elif="{{user}}" class="card">
+    <view class="line"><text>姓名</text><text>{{user.name}}</text></view>
+    <view class="line"><text>角色</text><text>{{user.role}}</text></view>
+    <view class="line"><text>部门</text><text>{{user.departmentName || user.departmentId || '-'}}</text></view>
+    <view class="line"><text>状态</text><text>{{user.status}}</text></view>
+  </view>
+  <view wx:else class="card empty">
+    你还没有被加入 users 表，暂时没有业务权限。<br/>
+    请把下面 openid 发给管理员，由管理员在云数据库 users 集合中创建你的账号记录。
+    <view class="openid">{{openid || '未获取到 openid'}}</view>
+  </view>
+  <button class="ghost-btn" bindtap="loadUser">重新确认身份</button>
+</view>

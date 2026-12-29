@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="title">固定资产概览</view>
+  <view class="subtitle">单公司多部门 · 10–30 人 · 100–1000 件资产</view>
+  <view class="stats">
+    <view class="stat card"><view class="num">{{stats.total}}</view><view class="muted">资产总数</view></view>
+    <view class="stat card"><view class="num">{{stats.inUse}}</view><view class="muted">在用</view></view>
+    <view class="stat card"><view class="num">{{stats.idle}}</view><view class="muted">闲置</view></view>
+    <view class="stat card"><view class="num">{{stats.repair}}</view><view class="muted">维修中</view></view>
+  </view>
+  <view wx:if="{{error}}" class="card empty">{{error}}</view>
+  <view class="card">
+    <view class="section">快捷入口</view>
+    <button class="primary-btn" bindtap="goAssets">查看资产台账</button>
+    <button class="ghost-btn" bindtap="goScan">扫码查资产</button>
+    <button class="ghost-btn" bindtap="goInventory">盘点任务</button>
+  </view>
+</view>

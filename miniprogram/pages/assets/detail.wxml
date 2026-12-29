@@ -1,0 +1,17 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="empty">加载中…</view>
+  <view wx:elif="{{error}}" class="card empty">{{error}}</view>
+  <view wx:elif="{{asset}}" class="card">
+    <view class="title">{{asset.name}}</view>
+    <view class="line"><text>资产编号</text><text>{{asset.assetCode}}</text></view>
+    <view class="line"><text>类别</text><text>{{asset.category || '-'}}</text></view>
+    <view class="line"><text>规格型号</text><text>{{asset.model || '-'}}</text></view>
+    <view class="line"><text>序列号</text><text>{{asset.serialNo || '-'}}</text></view>
+    <view class="line"><text>状态</text><text>{{asset.status}}</text></view>
+    <view class="line"><text>存放位置</text><text>{{asset.location || '-'}}</text></view>
+    <view class="line"><text>购入日期</text><text>{{asset.purchaseDate || '-'}}</text></view>
+    <view class="line"><text>原值</text><text>{{asset.originalValue || '-'}}</text></view>
+    <view class="line"><text>备注</text><text>{{asset.remark || '-'}}</text></view>
+    <button class="primary-btn" bindtap="editAsset">编辑资产</button>
+  </view>
+</view>

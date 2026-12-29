@@ -1,0 +1,1 @@
+.line{display:flex;justify-content:space-between;gap:30rpx;padding:18rpx 0;border-bottom:1rpx solid #eef2f7}.line text:first-child{color:#8a94a6}button{margin-top:28rpx}

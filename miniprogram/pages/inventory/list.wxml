@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="title">盘点任务</view>
+  <view class="subtitle">按部门或全公司创建盘点任务，扫码逐件确认。</view>
+  <view class="card empty">暂无盘点任务。<br/>第一步骨架已预留 inventory_tasks / inventory_records 集合，下一步再接入创建任务和扫码盘点云函数。</view>
+  <button class="primary-btn" bindtap="comingSoon">新建盘点任务（下一步）</button>
+</view>

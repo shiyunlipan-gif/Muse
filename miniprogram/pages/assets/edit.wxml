@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="title">{{form._id ? '编辑资产' : '新增资产'}}</view>
+  <view wx:if="{{error}}" class="card empty">{{error}}</view>
+  <view class="card form">
+    <label>资产名称 *</label><input value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="如：联想笔记本电脑" />
+    <label>资产编号（留空自动生成）</label><input value="{{form.assetCode}}" data-field="assetCode" bindinput="onInput" placeholder="如：FA-2026-0001" />
+    <label>类别</label><input value="{{form.category}}" data-field="category" bindinput="onInput" placeholder="如：电子设备 / 办公家具" />
+    <label>规格型号</label><input value="{{form.model}}" data-field="model" bindinput="onInput" />
+    <label>序列号</label><input value="{{form.serialNo}}" data-field="serialNo" bindinput="onInput" />
+    <label>所属部门</label>
+    <picker range="{{departments}}" range-key="name" value="{{deptIndex}}" bindchange="onDeptChange"><view class="picker">{{departments.length ? departments[deptIndex].name : '请先在云数据库创建部门'}}</view></picker>
+    <label>存放位置</label><input value="{{form.location}}" data-field="location" bindinput="onInput" placeholder="如：3楼财务室" />
+    <label>购入日期</label><picker mode="date" value="{{form.purchaseDate}}" bindchange="onDateChange"><view class="picker">{{form.purchaseDate || '请选择日期'}}</view></picker>
+    <label>原值（元）</label><input type="digit" value="{{form.originalValue}}" data-field="originalValue" bindinput="onInput" />
+    <label>状态</label>
+    <picker range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange"><view class="picker">{{statusOptions[statusIndex].label}}</view></picker>
+    <label>备注</label><textarea value="{{form.remark}}" data-field="remark" bindinput="onInput" auto-height />
+    <button class="primary-btn" loading="{{saving}}" bindtap="save">保存</button>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:20rpx;margin:28rpx 0}.stat{margin:0;text-align:center}.num{font-size:48rpx;font-weight:700;color:#1677ff}.section{font-weight:700;margin-bottom:20rpx}button{margin-top:16rpx}

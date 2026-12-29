@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="card empty">
+    <view class="title">扫码查资产</view>
+    <view>扫描资产二维码标签。二维码内容建议只存资产编号，如 FA-2026-0001。</view>
+    <button class="primary-btn scan-btn" bindtap="scan">开始扫码</button>
+    <view wx:if="{{result}}" class="result">扫码结果：{{result}}</view>
+    <view wx:if="{{error}}" class="result">{{error}}</view>
+  </view>
+</view>
